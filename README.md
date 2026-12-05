@@ -2,7 +2,7 @@
 
 # Linux-SOC-Labs - Portafolio SOC L1 (Blue Team)
 
-Este repo es donde partí en SOC. Todo lo hice en **Kali Linux** en VirtualBox, con Bash y logs reales de laboratorio. Es la base que después me permitió operar en [![Kali-Purple-SOC-Ops](https://img.shields.io/badge/Kali--Purple--SOC--Ops-3b82f6?style=flat)](https://github.com/gutierrezsebasg/Kali-Purple-SOC-Ops).
+Este repo es donde partí en SOC. Todo lo trabajé en **Kali Linux** en VirtualBox, combinando prácticas con Bash y logs de laboratorio junto a playbooks base de triaje. Es la base que después me permitió operar en [![Kali-Purple-SOC-Ops](https://img.shields.io/badge/Kali--Purple--SOC--Ops-3b82f6?style=flat)](https://github.com/gutierrezsebasg/Kali-Purple-SOC-Ops).
 
 <p align="center">
   <a href="#m1-2"><img src="https://img.shields.io/badge/M1--M2-FUNDAMENTOS-3b82f6?style=for-the-badge" /></a>
@@ -19,14 +19,14 @@ Este repo es donde partí en SOC. Todo lo hice en **Kali Linux** en VirtualBox, 
 <p align="center">
   <img src="https://img.shields.io/badge/Kali_Linux-557C94?style=flat&logo=kalilinux&logoColor=white" />
   <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat&logo=gnubash&logoColor=white" />
-  <img src="https://img.shields.io/badge/Splunk-000000?style=flat&logo=splunk&logoColor=white" />
+  <img src="https://img.shields.io/badge/Splunk_SPL-000000?style=flat&logo=splunk&logoColor=white" />
   <img src="https://img.shields.io/badge/SOC_L1-Fundamentos-3b82f6" />
 </p>
 
 <img width="800" height="4" alt="linea azul" src="./img/linea-azul.jpg" />
 
 <a id="m1-2"></a>
-## Módulo 1 y 2: Fundamentos de Terminal y Archivos [Completado]
+## Módulo 1 y 2: Fundamentos de Terminal y Archivos [Práctica]
 
 <details open>
 <summary><b>Objetivo: Dejé mi terminal operativa - navegación, archivos y permisos para investigar en Linux</b></summary>
@@ -40,43 +40,43 @@ Este repo es donde partí en SOC. Todo lo hice en **Kali Linux** en VirtualBox, 
 **2.1 Ubicación y Navegación**
 ```bash
 pwd          # Ruta del directorio actual
-ls -la       # Listado con ocultos y permisos
-cd /var/log  # Navegación a logs
+ls -la       # Listado con archivos ocultos y permisos
+cd /var/log  # Navegación al directorio de logs del sistema
 ```
 
 **2.2 Inspección de Archivos y Eventos**
 ```bash
-cat auth.log  # Visualización de logs en terminal
+cat auth.log  # Visualización de logs de autenticación en terminal
 ```
 
 **2.3 Aplicación SOC**
-- Exploré estructura de archivos en sistema comprometido
-- Identifiqué `Failed password` y conexiones sospechosas
-- Dejé la base para investigar fuerza bruta
+- Exploración de estructura de archivos y rutas críticas de logs
+- Identificación de eventos `Failed password` y conexiones sospechosas
+- Base de permisos y navegación para investigar incidentes en Linux
 
 ### Resultado
-**Terminal lista.** Sin esto no hay triage. Dejé la navegación y permisos dominados para pasar a logs y red.
+**Terminal lista.** Sin dominio básico de consola y rutas de logs no hay triage. Base de navegación y permisos cubierta para pasar a servicios y red.
 
 </details>
 
 <img width="800" height="4" alt="linea azul" src="./img/linea-azul.jpg" />
 
 <a id="m3"></a>
-## Módulo 3: Monitoreo de SSH, Gestión de Servicios y Puertos [Completado]
+## Módulo 3: Monitoreo de SSH, Gestión de Servicios y Puertos [Práctica]
 
 <details>
-<summary><b>Objetivo: Dejé mi monitoreo SSH listo - detecté 3 intentos con hacker_falso y validé puerto 22 con ss</b></summary>
+<summary><b>Objetivo: Monitoreo SSH operativo - generé 3 intentos fallidos con hacker_falso y validé puerto 22 con ss</b></summary>
 
 ### Descripción General
-Revisé puertos abiertos, conexiones activas y supervisión en vivo del servicio SSH. Automatización con `monitor_ssh.sh`.
+Revisión de puertos abiertos, conexiones activas y supervisión en vivo del servicio SSH. Automatización básica mediante `monitor_ssh.sh`.
 
 ### Comandos y Herramientas Utilizadas
 ```bash
-ss -tulanp                          # Verifica puertos en escucha, confirma 22/tcp para sshd
-ssh hacker_falso@127.0.0.1           # Genera intentos fallidos para la prueba
-sudo journalctl -u ssh -f            # Monitoreo en vivo del servicio SSH
-sudo journalctl -u ssh -n 15         # Últimas 15 líneas - usado en la captura
-chmod 600 ~/.ssh/id_rsa              # Permisos estrictos para llave privada
+ss -tulanp                          # Verifica puertos en escucha y confirma 22/tcp para sshd
+ssh hacker_falso@127.0.0.1          # Genera intentos fallidos controlados para la prueba
+sudo journalctl -u ssh -f           # Monitoreo en vivo del servicio SSH
+sudo journalctl -u ssh -n 15        # Últimas 15 líneas (usado en la evidencia)
+chmod 600 ~/.ssh/id_rsa             # Permisos estrictos para llave privada
 ```
 
 ### Evidencia de Análisis
@@ -84,32 +84,32 @@ chmod 600 ~/.ssh/id_rsa              # Permisos estrictos para llave privada
   <img src="./img/log.ssh.jpeg" width="85%" alt="Evidencia journalctl SSH 3 intentos" />
 </p>
 
-> **Validación:** Captura con `journalctl -u ssh -n 15` tras 3 intentos con `hacker_falso`. Se ven `Invalid user`, `pam_unix(sshd:auth): check pass; user unknown` y `authentication failure`. Detección de fuerza bruta confirmada.
+> **Validación:** Captura con `journalctl -u ssh -n 15` tras 3 intentos fallidos con `hacker_falso`. Se registran `Invalid user`, `pam_unix(sshd:auth): check pass; user unknown` y `authentication failure`.
 
 ### Resultado
-**Monitoreo SSH operativo.** Dejé el servicio auditado y la evidencia lista para correlacionar en M9.
+**Monitoreo SSH validado.** Servicio auditado y evidencia de eventos de autenticación lista para correlacionar en M9.
 
 </details>
 
 <img width="800" height="4" alt="linea azul" src="./img/linea-azul.jpg" />
 
 <a id="m4"></a>
-## Módulo 4: Captura y Análisis de Tráfico de Red (`captura_red.sh`) [Completado]
+## Módulo 4: Captura y Análisis de Tráfico de Red (`captura_red.sh`) [Práctica]
 
 <details>
-<summary><b>Objetivo: Dejé mi captura lista - capturé 20 paquetes con tcpdump y los analicé en Wireshark</b></summary>
+<summary><b>Objetivo: Captura validada - capturé 20 paquetes con tcpdump y los inspeccioné en Wireshark</b></summary>
 
 ### Objetivo
-Capturar tráfico en vivo, exportar a `.pcap` e inspeccionar protocolos y capas OSI para análisis SOC.
+Capturar tráfico en vivo, exportar a formato `.pcap` e inspeccionar protocolos y capas OSI para análisis SOC.
 
 ### Herramientas
 - **tcpdump**: Captura CLI en tiempo real
-- **Wireshark**: Inspección profunda
+- **Wireshark**: Inspección profunda de paquetes
 
 ### Procedimiento
 ```bash
 ip a                                              # Identifica interfaz eth0 e IP (10.0.2.15)
-sudo tcpdump -i eth0 -c 20 -w red_laboratorio.pcap   # Captura 20 paquetes
+sudo tcpdump -i eth0 -c 20 -w red_laboratorio.pcap # Captura 20 paquetes en archivo .pcap
 ```
 
 1. Identificación de interfaz `eth0` con `ip a`
@@ -126,170 +126,170 @@ sudo tcpdump -i eth0 -c 20 -w red_laboratorio.pcap   # Captura 20 paquetes
 > **Validación:** 20 paquetes capturados con `tcpdump` y analizados en Wireshark.
 
 ### Resultado
-**Captura de red validada.** Dejé el flujo `ip a` -> `tcpdump` -> `.pcap` -> Wireshark operativo.
+**Captura de red validada.** Flujo `ip a` -> `tcpdump` -> `.pcap` -> Wireshark probado y documentado.
 
 </details>
 
 <img width="800" height="4" alt="linea azul" src="./img/linea-azul.jpg" />
 
 <a id="m5"></a>
-## Módulo 5: SIEM (Splunk), Análisis de Logs y Triaje [Completado]
+## Módulo 5: Consultas SIEM (SPL), Análisis de Logs y Contención [Guía / Playbook]
 
 <details>
-<summary><b>Objetivo: Dejé mi triaje en SIEM listo - filtré Top IPs y detecté Accepted de IP sospechosa 10.0.0.55</b></summary>
+<summary><b>Objetivo: Guía de referencia - equivalencias entre filtros Linux, consultas SPL (Splunk) y comandos de contención L1</b></summary>
 
 ### Objetivo
-Investigación con filtros en Linux y consultas SPL en Splunk para triaje y contención inicial.
+Documentar la lógica de búsqueda en logs Linux, su equivalencia en sintaxis **SPL (Splunk)** y un playbook rápido de contención inicial para triaje L1.
 
-### Consultas Integradas
+### Consultas de Referencia
 
 **Linux (Procesamiento de Logs)**
 ```bash
-# Top IPs con intentos de acceso
-cat access.log | awk '{print $1}' | sort | uniq -c | sort -nr | head -n 10
+# Top IPs con intentos de acceso en servidor web
+awk '{print $1}' access.log | sort | uniq -c | sort -nr | head -n 10
 
-# Login exitoso de IP sospechosa
+# Verificación de login exitoso desde una IP sospechosa
 grep "10.0.0.55" /var/log/auth.log | grep -i "Accepted"
 ```
 
-**Splunk (SPL)**
+**Splunk (Sintaxis SPL equivalente)**
 ```spl
 index=main sourcetype=syslog "Failed password" | stats count by src_ip | sort -count
 index=main src_ip="10.0.0.55" "Accepted password"
 ```
 
-### Playbook de Contención
+### Playbook de Contención (Referencia Linux)
 ```bash
-sudo iptables -A INPUT -s IP_ATACANTE -j DROP  # Bloqueo firewall
-sudo ip link set dev eth0 down                 # Aislamiento de red
-sudo passwd -l usuario                         # Congelar cuenta
-sudo pkill -u usuario                          # Terminar sesiones
+sudo iptables -I INPUT 1 -s IP_ATACANTE -j DROP  # Bloqueo prioritario en firewall
+sudo ip link set dev eth0 down                   # Aislamiento de interfaz de red
+sudo passwd -l usuario                           # Bloqueo de cuenta comprometida
+sudo pkill -u usuario                            # Cierre de sesiones activas
 ```
 
 ### Resultado
-**Triage en SIEM operativo.** Dejé la lógica Linux + SPL y el playbook de contención listo para aplicar en M9.
+**Guía de triaje y contención documentada.** Referencia lista para aplicar lógica de filtrado de logs en M9 y en el repositorio operativo.
 
 </details>
 
 <img width="800" height="4" alt="linea azul" src="./img/linea-azul.jpg" />
 
 <a id="m6"></a>
-## Módulo 6: Inspección de Tráfico con tcpdump y Wireshark [Completado]
+## Módulo 6: Filtros de Inspección de Tráfico con tcpdump y Wireshark [Guía de Referencia]
 
 <details>
-<summary><b>Objetivo: Dejé mi inspección .pcap lista - detecté HTTP en claro con credenciales en puerto 80</b></summary>
+<summary><b>Objetivo: Guía práctica de filtros clave en tcpdump y Wireshark para detectar tráfico HTTP en texto claro</b></summary>
 
 ### Objetivo
-Analizar `.pcap` para detectar tráfico no cifrado y posible exfiltración de credenciales.
+Estandarizar los comandos de captura y filtros de Wireshark necesarios para revisar archivos `.pcap` en busca de tráfico sin cifrar (HTTP en puerto 80) y consultas DNS sospechosas.
 
-### Captura en Consola
+### Captura y Lectura en Consola
 ```bash
 sudo tcpdump -i eth0 -w captura.pcap   # Captura tráfico de eth0 y guarda evidencia en .pcap
 sudo tcpdump -r captura.pcap           # Lee e inspecciona el .pcap en terminal sin Wireshark
 ```
 
-### Filtros Clave Wireshark
-```bash
-ip.addr == 192.168.1.105               # Tráfico completo de IP sospechosa (origen/destino)
+### Filtros Clave en Wireshark
+```text
+ip.addr == 192.168.1.105               # Tráfico completo de IP sospechosa (origen y destino)
 http                                   # Peticiones HTTP en texto plano (puerto 80)
-http.request.method == "POST"          # Busca envíos de formularios / credenciales
+http.request.method == "POST"          # Envíos de formularios y posibles credenciales en claro
 dns                                    # Consultas de nombres de dominio
 ```
 
-> **Validación:** Tráfico HTTP en puerto 80 expone usuario/contraseña en texto plano. Refuerza necesidad de TLS/HTTPS (443).
+> **Criterio SOC:** El tráfico HTTP sobre puerto 80 expone cabeceras y credenciales en texto claro ante cualquier captura en la red, reforzando la necesidad de migrar a TLS/HTTPS (puerto 443).
 
 ### Resultado
-**Inspección .pcap validada.** Dejé los filtros clave de Wireshark y la conclusión sobre HTTP en claro.
+**Guía de filtros documentada.** Base aplicada directamente en el análisis de cabeceras HTTP de `Kali-Purple-SOC-Ops` (M2).
 
 </details>
 
 <img width="800" height="4" alt="linea azul" src="./img/linea-azul.jpg" />
 
 <a id="m7"></a>
-## Módulo 7: Análisis de Malware e IoCs [Completado]
+## Módulo 7: Análisis de Malware e IoCs [Playbook]
 
 <details>
-<summary><b>Objetivo: Dejé mi flujo de malware listo - clasifiqué 5 familias y extraje IoCs con hash SHA-256</b></summary>
+<summary><b>Objetivo: Playbook base - clasificación de 5 familias de malware, tabla de IoCs y flujo de triaje con SHA-256</b></summary>
 
 ### Descripción General
-Clasificación de malware y procedimiento SOC para identificación y extracción de evidencias.
+Documentación de referencia sobre familias principales de malware, tipos de Indicadores de Compromiso (IoCs) y procedimiento estándar de triaje L1.
 
 ### 1. Clasificación de Amenazas
-- **Ransomware:** Cifrado con fines de extorsión
-- **InfoStealer / Spyware:** Robo de credenciales y tokens
-- **Trojan:** Código malicioso en ejecutable legítimo aparente
-- **Worm:** Propagación autónoma por red
-- **Rootkit:** Ocultamiento a nivel kernel para evadir AV/EDR
+- **Ransomware:** Cifrado de archivos con fines de extorsión
+- **InfoStealer / Spyware:** Robo de credenciales, cookies y tokens de sesión
+- **Trojan:** Código malicioso oculto dentro de un archivo aparentemente legítimo
+- **Worm:** Propagación autónoma por red sin intervención del usuario
+- **Rootkit:** Ocultamiento a nivel de sistema o kernel para evadir detección
 
 ### 2. Indicadores de Compromiso (IoCs)
 | Tipo de IoC | Ejemplo / Formato | Uso en el SOC |
 | :--- | :--- | :--- |
-| **Archivo** | SHA-256, MD5 | Identificación en VirusTotal / EDR |
-| **Red (C2)** | IP, Dominio, URL | Bloqueo en Firewall, Proxy, DNS Sinkhole |
-| **Host** | %APPDATA%, Clave Run | Aislamiento y reglas de detección |
+| **Archivo** | SHA-256, MD5 | Consulta de reputación en VirusTotal / EDR |
+| **Red (C2)** | IP, Dominio, URL | Bloqueo en Firewall, Proxy o DNS Sinkhole |
+| **Host** | `%APPDATA%`, Clave `Run` | Detección de persistencia y aislamiento |
 
-### 3. Flujo Operativo de Triaje
+### 3. Flujo Operativo de Triaje L1
 ```bash
-# Extracción de hash
-Get-FileHash -Algorithm SHA256 .\archivo.exe   # PowerShell
-sha256sum archivo.exe                           # Linux
+# Extracción de hash SHA-256
+Get-FileHash -Algorithm SHA256 .\archivo.exe   # PowerShell (Windows)
+sha256sum archivo.exe                          # Linux
 ```
-1. Extracción de hash
-2. Análisis estático en VirusTotal
-3. Análisis dinámico en sandbox (ANY.RUN, Hybrid Analysis)
-4. Contención y bloqueo en EDR
+1. Extracción de hash criptográfico (SHA-256)
+2. Revisión de reputación en VirusTotal / MalwareBazaar
+3. Análisis de comportamiento en sandbox (ANY.RUN, Hybrid Analysis)
+4. Contención, bloqueo de IoCs y escalamiento a L2 si se confirma compromiso
 
 ### Resultado
-**Flujo de malware documentado.** Dejé la clasificación, tabla de IoCs y flujo de triaje con hash.
+**Playbook de malware documentado.** Procedimiento de referencia listo para triaje de archivos sospechosos.
 
 </details>
 
 <img width="800" height="4" alt="linea azul" src="./img/linea-azul.jpg" />
 
 <a id="m8"></a>
-## Módulo 8: Análisis de Phishing e Investigación de Headers [Completado]
+## Módulo 8: Análisis de Phishing e Investigación de Headers [Playbook]
 
 <details>
-<summary><b>Objetivo: Dejé mi flujo de phishing listo - validé SPF/DKIM/DMARC y contención por VP</b></summary>
+<summary><b>Objetivo: Playbook base - capas de inspección de correos, validación SPF/DKIM/DMARC y contención de Verdadero Positivo</b></summary>
 
 ### 1. Capas de Inspección
-- **Cabecera:** Metadatos y enrutamiento, valida IP origen y autenticación
-- **Cuerpo y URLs:** Ingeniería social y credential harvesting
-- **Adjuntos:** Payloads maliciosos (exe, macro, zip)
+- **Cabecera (Headers):** Metadatos, ruta SMTP (`Received`), validación de IP origen y autenticación
+- **Cuerpo y URLs:** Ingeniería social, urgencia artificial y enlaces de *credential harvesting*
+- **Adjuntos:** Payloads maliciosos (macros, archivos comprimidos, ejecutables, enlaces HTML)
 
-### 2. Validación de Autenticación
+### 2. Validación de Autenticación de Correo
 | Mecanismo | Función | Criterio de Verificación |
 | :--- | :--- | :--- |
-| **SPF** | IPs autorizadas para enviar por dominio | FAIL = IP no autorizada |
-| **DKIM** | Firma criptográfica de integridad | FAIL = mensaje alterado |
-| **DMARC** | Política para fallos SPF/DKIM | reject / quarantine / none |
+| **SPF** | Define qué servidores tienen permiso para enviar por un dominio | `FAIL` = IP no autorizada |
+| **DKIM** | Firma criptográfica que valida integridad y origen del mensaje | `FAIL` = mensaje alterado o firma inválida |
+| **DMARC** | Política del dominio ante fallos de SPF/DKIM y alineación | `reject` / `quarantine` / `none` |
 
-### 3. Flujo Operativo
-1. Recepción de ticket (.eml/.msg)
-2. Análisis de headers (Google Toolbox, MXToolbox)
-3. Inspección segura de URLs (URLScan.io, VirusTotal)
-4. Hash de adjuntos (SHA-256) y reputación
+### 3. Flujo Operativo L1
+1. Recepción del correo reportado en formato `.eml` o `.msg`
+2. Inspección de cabeceras (Google Admin Toolbox, MXToolbox)
+3. Revisión segura de URLs en entorno aislado (URLScan.io, VirusTotal)
+4. Extracción de hash SHA-256 de adjuntos y verificación de reputación
 
 ### 4. Contención (Verdadero Positivo)
-- Bloqueo perimetral de dominio, IP y URLs
-- Purga de buzones en M365
-- Notificación y cierre de ticket
+- Bloqueo de remitente, dominio, IP origen y URLs en gateway de correo / proxy
+- Purga del mensaje en los buzones afectados (ej. Microsoft 365 Defender)
+- Notificación al usuario afectado, verificación de clics/credenciales y cierre de ticket
 
 ### Resultado
-**Phishing documentado.** Dejé el flujo de headers, validación SPF/DKIM/DMARC y playbook de contención VP.
+**Playbook de phishing documentado.** Procedimiento estándar para triaje y contención de correos maliciosos.
 
 </details>
 
 <img width="800" height="4" alt="linea azul" src="./img/linea-azul.jpg" />
 
 <a id="m9"></a>
-## Módulo 9: Auditoría y Detección de Fuerza Bruta SSH [Completado]
+## Módulo 9: Auditoría y Detección de Fuerza Bruta SSH [Práctica]
 
 <details>
-<summary><b>Objetivo: Dejé mi auditoría SSH lista - detecté 192.168.1.105 con 3 intentos y lo dejé como IoC</b></summary>
+<summary><b>Objetivo: Práctica de análisis de logs - identifiqué 192.168.1.105 como Top IP atacante en simulación controlada de SSH</b></summary>
 
 ### Descripción
-Análisis de `~/analisis_ataque.log` (simulación de `/var/log/auth.log`) para detectar fuerza bruta SSH, aislar IoCs e IPs sospechosas.
+Análisis de un log simulado (`~/analisis_ataque.log`, modelado sobre `/var/log/auth.log`) para extraer IPs con intentos fallidos de SSH y priorizar IoCs desde consola.
 
 ### Metodología
 ```bash
@@ -297,75 +297,80 @@ cat ~/analisis_ataque.log
 grep "Failed password" ~/analisis_ataque.log | awk '{print $11}' | sort | uniq -c | sort -nr
 ```
 
-1. **Filtrado:** Identificar `Failed password`
-2. **Aislamiento:** Extraer IP origen con `awk '{print $11}'`
-3. **Consolidación:** Agrupar, contar y rankear IPs con `sort | uniq -c | sort -nr`
+1. **Filtrado:** Seleccionar únicamente líneas con `Failed password`
+2. **Aislamiento:** Extraer la IP origen con `awk '{print $11}'`
+3. **Consolidación:** Agrupar, contar y ordenar de mayor a menor con `sort | uniq -c | sort -nr`
 
-### Resultado
-Identificación de IP `192.168.1.105` con 3 intentos en intervalo corto, patrón de fuerza bruta confirmado. En entorno real sería `/var/log/auth.log` con `$(NF-3)`.
+### Resultado del Análisis
+Se identificó a `192.168.1.105` encabezando el conteo con 3 intentos fallidos en la muestra controlada frente a `10.0.0.50` con 1 intento.
+
+> **Nota operativa:** En esta simulación reducida se usó un umbral de 3 intentos para validar el flujo de parsing. En un entorno real de producción, las reglas de fuerza bruta suelen configurarse con umbrales más altos (por ejemplo, 5 a 10+ fallos en pocos segundos) para evitar falsos positivos por errores de escritura, y la extracción en `/var/log/auth.log` se ajusta con `$(NF-3)` para cubrir tanto usuarios válidos como `invalid user`.
 
 ### Evidencia
 <p align="center">
   <img src="./img/evidencia.jpeg" width="85%" alt="Evidencia analisis ataque log Top IPs" />
 </p>
 
-> **Validación:** Top IPs atacantes: 192.168.1.105 (3) y 10.0.0.50 (1).
+> **Validación:** Top IPs detectadas: `192.168.1.105` (3 intentos) y `10.0.0.50` (1 intento).
 
 ### Aplicación SOC L1
-- Generación de IoCs
-- Bloqueo preventivo en firewall
-- Creación de reglas de correlación para SIEM
+- Extracción rápida de IoCs desde terminal
+- Priorización de IPs para bloqueo perimetral
+- Base lógica para automatización en Python (`Kali-Purple-SOC-Ops`, M5)
 
 ### Resultado
-**Auditoría SSH cerrada.** Este flujo es la base de mi M5 SOAR en Kali Purple.
+**Auditoría de log SSH completada.** Flujo base verificado y posteriormente automatizado con Python en el repositorio operativo.
 
 </details>
 
 <img width="800" height="4" alt="linea azul" src="./img/linea-azul.jpg" />
 
 <a id="m10"></a>
-## Módulo 10: Automatización Defensiva, Triaje y Cierre de Fundamentos [Completado]
+## Módulo 10: Síntesis, Triaje L1 y Cierre de Fundamentos [Completado]
 
 <details>
-<summary><b>Objetivo: Dejé mis fundamentos cerrados - triaje VP/FP y matriz de severidad listos para Kali Purple</b></summary>
+<summary><b>Objetivo: Cierre de fundamentos - flujo de triaje VP/FP y matriz de severidad listos para la fase operativa en Kali Purple</b></summary>
 
 ### 1. Introducción
-Cierre de fundamentos Linux, Redes y Análisis de Tráfico (Módulos 1-9). Puente hacia operación defensiva avanzada.
+Cierre de la etapa de fundamentos SOC L1 (Módulos 1 al 9), integrando prácticas en terminal con playbooks de referencia antes de pasar a la operación en Kali Purple.
 
 ### 2. Síntesis del Aprendizaje
 
-**Navegación y Administración (Módulos 1-3)**
-Terminal Linux, sistema de archivos, permisos y procesos.
+**Terminal, Permisos y Servicios (Módulos 1–3)**
+Navegación en Linux, permisos, puertos con `ss` y monitoreo de SSH con `journalctl`.
 
-**Análisis de Registros (Módulos 4-6)**
-Inspección de `/var/log/syslog`, `/var/log/auth.log` con `cat`, `grep`, `awk`, `sed`.
+**Captura e Inspección de Red (Módulos 4 y 6)**
+Captura de `.pcap` con `tcpdump` y filtros clave de inspección en Wireshark.
 
-**Redes e Inspección (Módulos 7-9)**
-TCP/IP, análisis `.pcap` con Wireshark y Tshark para IoCs.
+**Logs, SIEM y Detección SSH (Módulos 5 y 9)**
+Procesamiento de registros con `grep`, `awk`, `sort`, `uniq`, sintaxis base SPL y detección de fuerza bruta SSH.
+
+**Playbooks de Amenazas (Módulos 7 y 8)**
+Clasificación de malware, manejo de IoCs (SHA-256) y triaje de phishing con SPF, DKIM y DMARC.
 
 ### 3. Flujo de Triaje L1
-1. **Ingreso:** Alerta de colector de logs / IDS
-2. **Parsing y Enriquecimiento:** IP origen/destino, puerto, hash, usuario
-3. **Análisis de Contexto:** Validación rápida
+1. **Ingreso:** Recepción de alerta desde SIEM, IDS o ticket de usuario
+2. **Parsing y Enriquecimiento:** Extracción de IP origen/destino, puerto, hash o usuario y consulta OSINT
+3. **Análisis de Contexto:** Correlación con actividad previa, horarios y activos críticos
 4. **Dictamen:**
-   - **Verdadero Positivo (VP):** Malicioso confirmado
-   - **Falso Positivo (FP):** Legítimo, documentar y tunear regla
+   - **Verdadero Positivo (VP):** Actividad maliciosa confirmada -> contener y escalar si aplica
+   - **Falso Positivo (FP):** Actividad legítima -> documentar evidencia y proponer ajuste de regla
 
 ### 4. Matriz de Severidad
 | Nivel | Descripción | Acción Recomendada |
 | :--- | :--- | :--- |
-| **Bajo (Low)** | Escaneos bloqueados, eventos informativos | Monitoreo pasivo |
-| **Medio (Medium)** | Múltiples login fallidos, tráfico en puertos raros | Revisar /var/log/ y correlacionar IP |
-| **Alto (High)** | Conexión a IP C2, comandos sospechosos | Triaje prioritario, extraer .pcap y contener |
-| **Crítico (Critical)** | Movimiento lateral, exfiltración, root no autorizado | Escalar a L2 / IR inmediato |
+| **Bajo (Low)** | Escaneos bloqueados, eventos informativos | Registro y monitoreo pasivo |
+| **Medio (Medium)** | Múltiples logins fallidos, tráfico en puertos inusuales | Revisar logs y correlacionar IP |
+| **Alto (High)** | Conexión a IP C2, actividad sospechosa confirmada | Triaje prioritario, preservar evidencia y contener |
+| **Crítico (Critical)** | Movimiento lateral, exfiltración, acceso `root` no autorizado | Contención inmediata y escalamiento a L2 / IR |
 
 ### 5. Transición a Fase Operativa
-Base Linux/Redes documentada. Siguiente fase en suite especializada **Kali Purple**.
+Base de Linux, redes y triaje documentada. La continuación práctica se encuentra en:
 
 **Repositorio Operativo:** https://github.com/gutierrezsebasg/Kali-Purple-SOC-Ops
 
 ### Resultado
-**Fundamentos cerrados.** Dejé el flujo VP/FP y la matriz de severidad que uso en Kali Purple M4-M6. Juntos demuestran progresión L1: de comando a incidente.
+**Fundamentos cerrados.** Base operativa y criterios de triaje listos para aplicar en los escenarios de `Kali-Purple-SOC-Ops`.
 
 </details>
 
