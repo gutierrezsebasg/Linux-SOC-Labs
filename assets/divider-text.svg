@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="16" viewBox="0 0 840 16">
+  <defs>
+    <linearGradient id="leftLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b0764" stop-opacity="0" />
+      <stop offset="70%" stop-color="#6b21a8" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.85" />
+    </linearGradient>
+
+    <linearGradient id="rightLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.85" />
+      <stop offset="30%" stop-color="#6b21a8" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#3b0764" stop-opacity="0" />
+    </linearGradient>
+
+    <style>
+      .d-left {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: diamondPulse 3.2s ease-in-out infinite 0s;
+      }
+      .d-mid {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: diamondPulse 3.2s ease-in-out infinite 0.35s;
+      }
+      .d-right {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: diamondPulse 3.2s ease-in-out infinite 0.7s;
+      }
+      @keyframes diamondPulse {
+        0%, 100% { transform: scale(0.85); opacity: 0.4; }
+        45% { transform: scale(1.22); opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="60" y="7.5" width="332" height="1" fill="url(#leftLine)" />
+  <rect x="448" y="7.5" width="332" height="1" fill="url(#rightLine)" />
+
+  
+  <polygon class="d-left" points="406,5.5 408.5,8 406,10.5 403.5,8" fill="#a855f7" />
+  <polygon class="d-mid" points="420,4.2 423.8,8 420,11.8 416.2,8" fill="#d8b4fe" />
+  <polygon class="d-right" points="434,5.5 436.5,8 434,10.5 431.5,8" fill="#a855f7" />
+</svg>
