@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="18" viewBox="0 0 840 18">
+  <defs>
+    <linearGradient id="fullTrack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b0764" stop-opacity="0" />
+      <stop offset="5%" stop-color="#581c87" stop-opacity="0.75" />
+      <stop offset="50%" stop-color="#9333ea" stop-opacity="0.9" />
+      <stop offset="95%" stop-color="#581c87" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#3b0764" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="centerAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d8b4fe" stop-opacity="0.55" />
+      <stop offset="45%" stop-color="#a855f7" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="movingBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0" />
+      <stop offset="42%" stop-color="#c084fc" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#f5f3ff" stop-opacity="1" />
+      <stop offset="58%" stop-color="#c084fc" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+    </linearGradient>
+
+    <clipPath id="fullClip">
+      <rect x="0" y="0" width="840" height="18" />
+    </clipPath>
+
+    <style>
+      .aura-breathe {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: auraPulse 4s ease-in-out infinite;
+      }
+      .beam-glide {
+        animation: glideSweep 5.2s ease-in-out infinite;
+      }
+      @keyframes auraPulse {
+        0%, 100% { transform: scaleX(0.85); opacity: 0.55; }
+        50% { transform: scaleX(1.15); opacity: 1; }
+      }
+      @keyframes glideSweep {
+        0% { transform: translateX(-240px); opacity: 0; }
+        12% { opacity: 1; }
+        74% { opacity: 1; }
+        88%, 100% { transform: translateX(880px); opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  
+  <ellipse class="aura-breathe" cx="420" cy="9" rx="200" ry="6" fill="url(#centerAura)" />
+
+  
+  <rect x="0" y="8.4" width="840" height="1.2" fill="url(#fullTrack)" />
+
+  
+  <g clip-path="url(#fullClip)">
+    <rect class="beam-glide" x="0" y="7.8" width="220" height="2.4" rx="1.2" fill="url(#movingBeam)" />
+  </g>
+</svg>
