@@ -287,7 +287,13 @@ grep "Failed password" ~/analisis_ataque.log | awk '{print $11}' | sort | uniq -
 ```
 
 1. **Filtrado:** Seleccionar únicamente líneas con `Failed password`
-2. **Aislamiento:** Extraer la IP origen con `awk '{print $11}'` 3. **Consolidación:** Agrupar, contar y ordenar de mayor a menor con `sort \vert{} uniq -c \vert{} sort -nr`  #### Resultado del análisis Se identificó a `192.168.1.105` encabezando el conteo con 3 intentos fallidos en la muestra controlada frente a `10.0.0.50` con 1 intento.  > **Nota operativa:** En esta simulación reducida se usó un umbral de 3 intentos para validar el flujo de parsing. En un entorno real de producción, las reglas de fuerza bruta suelen configurarse con umbrales más altos (5 a 10+ fallos en pocos segundos) para evitar falsos positivos por errores de escritura, y la extracción en `/var/log/auth.log` se ajusta con `$(NF-3)` para cubrir tanto usuarios válidos como `invalid user`.
+2. **Aislamiento:** Extraer la IP origen con `awk '{print $11}'`
+3. **Consolidación:** Agrupar, contar y ordenar de mayor a menor con `sort | uniq -c | sort -nr`
+
+#### Resultado del análisis
+Se identificó a `192.168.1.105` encabezando el conteo con 3 intentos fallidos en la muestra controlada frente a `10.0.0.50` con 1 intento.
+
+> **Nota operativa:** En esta simulación reducida se usó un umbral de 3 intentos para validar el flujo de parsing. En un entorno real de producción, las reglas de fuerza bruta suelen configurarse con umbrales más altos (5 a 10+ fallos en pocos segundos) para evitar falsos positivos por errores de escritura, y la extracción en `/var/log/auth.log` se ajusta con `$(NF-3)` para cubrir tanto usuarios válidos como `invalid user`.
 
 #### Evidencia
 <p align="center">
@@ -295,6 +301,7 @@ grep "Failed password" ~/analisis_ataque.log | awk '{print $11}' | sort | uniq -
 </p>
 
 > **Validación:** Top IPs detectadas: `192.168.1.105` (3 intentos) y `10.0.0.50` (1 intento).
+
 
 #### Aplicación SOC L1
 * Extracción rápida de IoCs desde terminal
